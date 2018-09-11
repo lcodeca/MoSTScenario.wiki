@@ -20,6 +20,7 @@ The scenario can be regenerated using `tools/static/scenario.generator.sh`
 
 ### OSM-Like file requirements:
 In case you want to use these tools to generate a new scenario from a different OSM file, there are some things to keep in mind.
+* Parking area: the script generates the parking areas looking for OSM nodes that match [THIS](https://github.com/lcodeca/MoSTScenario/blob/01c1879ec913ae9219e363c9168b1912473ae2cc/tools/static/scripts/parkings.osm2sumo.py#L142) structure. The location is computed looking for the closest edge (keeping the shape into account) in the network. The capacity is read from the tag `<tag k="capacity" v="#number#"/>`. The lenght of the parking area is fixed (this is cosmetic and it does not affect the capacity).
 
 ## Mobility Generation
 The mobility generation script is `tools/mobility/intermodal.mobilitygen.py` and uses a JOSM configuration file, `tools/mobility/most.intermodal.mobilitygen.json`. 
