@@ -26,4 +26,53 @@ In case you want to use these tools to generate a new scenario from a different 
 * Buildings: buildings are OSM ways with the tag `building` set. In order to be used with the activity generation, the additional tags `centroid` and `approx_area` are required. The centroid is used to assign the building to a TAZ and an edge, and the approx_area is used to compute weight.
 
 ## Mobility Generation
+The mobility can be regenerated using `tools/mobility/mobility.generator.sh`
+
 The mobility generation script is `tools/mobility/intermodal.mobilitygen.py` and uses a JOSM configuration file, `tools/mobility/most.intermodal.mobilitygen.json`. 
+
+#### Configuration file:
+* "outputPrefix": relative path to the output folder + file prefix.
+* "sumocfg": SUMO configuration file for TraCI.
+* "SUMOnetFile": SUMO network file.
+* "SUMOadditionals": 
+  * "vTypes": SUMO vType file.
+  * "parkings": SUMO parking file.
+* "intermodalOptions":
+  * "parkingAreaWhitelist": list of parking area ids that are going to be used with the intermodal routing.
+  * "vehicleAllowedParking": list of vTypes athat are allowe dto use the parking areas.
+* "population":
+  * "entities" : number of entities to generate. Note: the triggered vehicles are not counted in this number.
+  * "tazDefinition": TAZ definition file.
+  * "tazWeights": file with the TAZ weight definition.
+  * "buildingsWeight": file with the building weights and associated edges.
+* "taz": dictionary containing the name of the area that is going to be used in the origin-destination distributions and the ccomposition as it is defined in the "tazDefinition". For example:
+  * "MonacoArea1Detailed": [2, 3, 4, 5, 6, 7, 8, 9, 10]
+* "distribution": origin-destination distributions by vType and/or vTypeDistribution 
+  * "pedestrian": this is the only one that uses intermodal.
+    * "perc": percentage of "entities" to generate.
+    * "composition":
+      * "name": name of the slice of mobility.
+        * "modes": list of modes defined as ["mode", weight] where mode "public" uses the public transports, and all the other vehicles are used as "triggered".
+        * "from": name of the origin area.
+        * "to": name of the destination area.
+        * "perc": percentage of trip for this slice of mobility
+        * "withParking": boolean, if true, the vehicle has to be parked. 
+  * "vType" or "vTypeDistribution": all the other vehicles, not person nor intermodal. 
+    * "perc": percentage of "entities" to generate.
+    * "composition":
+      * "name": name of the slice of mobility.
+        * "from": name of the origin area.
+        * "to": name of the destination area.
+        * "perc": percentage of trip for this slice of mobility
+        * "withParking": boolean, if true AND the destination edge has a parking, the vehicle will be parked. 
+* "interval": departure time interval.
+  * "begin": from time in seconds.
+  * "end": to time in seconds.
+* "peak": normal distribution for the peak traffic.
+  * "mean": mean of the normal ditribution.
+  * "std": standard deviation for the normal distrivution.
+* "stopUntil": uniformly distributed value for the `until` parameter of the stop. 
+  * "begin": from time in second.
+  * "end": to time in seconds.
+
+#### IMPORTANT: this wiki page is a work in progess. Do not hesitate to ask for help.
