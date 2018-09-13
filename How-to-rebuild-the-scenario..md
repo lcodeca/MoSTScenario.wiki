@@ -4,6 +4,19 @@ Most of the scripts in the repository require the environmental variable $MOST_S
 
 All the paths in the configuration files are relative to $MOST_SCENARIO.
 
+### Helpers:
+* `static/scripts/xml2pickle.py` loads an XML file and dumps a cPickle structure, used to speed-up processing.
+* `static/scripts/parkings.in.aoi.py` uses the shape of an area of interest to filter the parking areas.
+
+## Dataset aggregation
+MoST Scenario is based on data gathered from different sources and aggregated in an OSM-like format in order to be easily used with SUMO tools.
+The raw data are in `tools/static/data` and they are divided by topic.
+All the files can be open with [JOSM](https://josm.openstreetmap.de/), modified, saved and then processed and aggregated using `tools/static/osm-like.aggregator.sh`
+
+### Scripts:
+* `static/scripts/compute.area.poly.py computes the centroid and the approximated area for the buildings, it runs on a file containing buildings only.
+* `static/scripts/merger/merge.osm.pickles.py merges all the pickle files in a folder and create the complete OSM-like file.
+
 ## Scenario Generation
 `tools/static/most.raw.osm` is an OSM-like file with data merged from different sources and hand-fixed to obtain a complete source for the scenario generation.
 
@@ -13,10 +26,6 @@ The scenario can be regenerated using `tools/static/scenario.generator.sh`
 * `static/scripts/parkings.osm2sumo.py` looks for the parking areas in the OSM-like file and produces the additional files required by SUMO and the activity generation.
 * `static/scripts/pt.osm2sumo.py` looks for public transports in the OSM-like file and produces the additional files required by SUMO and the activity generation.
 * `static/scripts/taz.from.net.osm.py` looks for administrative boundaries and buildings in the OSM-like file and produces the additional files required by SUMO and the activity generation.
-
-### Additionals:
-* `static/scripts/xml2pickle.py` loads an XML file and dumps a cPickle structure, used to speed-up processing.
-* `static/scripts/parkings.in.aoi.py` uses the shape of an area of interest to filter the parking areas.
 
 ### OSM-Like file requirements:
 In case you want to use these tools to generate a new scenario from a different OSM file, there are some things to keep in mind.
@@ -55,7 +64,7 @@ The mobility generation script is `tools/mobility/intermodal.mobilitygen.py` and
         * "modes": list of modes defined as ["mode", weight] where mode "public" uses the public transports, and all the other vehicles are used as "triggered".
         * "from": name of the origin area.
         * "to": name of the destination area.
-        * "perc": percentage of trip for this slice of mobility
+        * "perc": percentage of trips for this slice of mobility
         * "withParking": boolean, if true, the vehicle has to be parked. 
   * "vType" or "vTypeDistribution": all the other vehicles, not person nor intermodal. 
     * "perc": percentage of "entities" to generate.
@@ -63,16 +72,16 @@ The mobility generation script is `tools/mobility/intermodal.mobilitygen.py` and
       * "name": name of the slice of mobility.
         * "from": name of the origin area.
         * "to": name of the destination area.
-        * "perc": percentage of trip for this slice of mobility
+        * "perc": percentage of trips for this slice of mobility
         * "withParking": boolean, if true AND the destination edge has a parking, the vehicle will be parked. 
 * "interval": departure time interval.
   * "begin": from time in seconds.
   * "end": to time in seconds.
 * "peak": normal distribution for the peak traffic.
-  * "mean": mean of the normal ditribution.
-  * "std": standard deviation for the normal distrivution.
+  * "mean": mean of the normal distribution.
+  * "std": standard deviation for the normal distribution.
 * "stopUntil": uniformly distributed value for the `until` parameter of the stop. 
   * "begin": from time in second.
   * "end": to time in seconds.
 
-#### IMPORTANT: this wiki page is a work in progess. Do not hesitate to ask for help.
+#### IMPORTANT: this wiki page is a work in progress. Do not hesitate to ask for help.
