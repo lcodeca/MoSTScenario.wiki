@@ -14,8 +14,8 @@ The raw data are in `tools/static/data` and they are divided by topic.
 All the files can be open with [JOSM](https://josm.openstreetmap.de/), modified, saved and then processed and aggregated using `tools/static/osm-like.aggregator.sh`
 
 #### Scripts:
-* `static/scripts/compute.area.poly.py computes the centroid and the approximated area for the buildings, it runs on a file containing buildings only.
-* `static/scripts/merger/merge.osm.pickles.py merges all the pickle files in a folder and create the complete OSM-like file.
+* `static/scripts/compute.area.poly.py` computes the centroid and the approximated area for the buildings, it runs on a file containing buildings only.
+* `static/scripts/merger/merge.osm.pickles.py` merges all the pickle files in a folder and create the complete OSM-like file.
 
 #### OSM-Like file requirements:
 In case you want to use these tools to generate a new scenario from a different OSM file, there are some things to keep in mind.
