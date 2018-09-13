@@ -22,7 +22,7 @@ All the files can be open with [JOSM](https://josm.openstreetmap.de/), modified,
 
 The scenario can be regenerated using `tools/static/scenario.generator.sh`
 
-### Tools:
+### Scripts:
 * `static/scripts/parkings.osm2sumo.py` looks for the parking areas in the OSM-like file and produces the additional files required by SUMO and the activity generation.
 * `static/scripts/pt.osm2sumo.py` looks for public transports in the OSM-like file and produces the additional files required by SUMO and the activity generation.
 * `static/scripts/taz.from.net.osm.py` looks for administrative boundaries and buildings in the OSM-like file and produces the additional files required by SUMO and the activity generation.
