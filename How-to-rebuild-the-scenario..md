@@ -61,7 +61,7 @@ The mobility generation script is `tools/mobility/intermodal.mobilitygen.py` and
     * "perc": percentage of "entities" to generate.
     * "composition":
       * "name": name of the slice of mobility.
-        * "modes": list of modes defined as ["mode", weight] where mode "public" uses the public transports, and all the other vehicles are used as "triggered".
+        * "modes": list of modes defined as ["mode", weight] where mode "public" uses the public transports, and all the other vehicles are used as "triggered". For each entity generated, all the mode are computed and the cost (estimated travel time on an empty net) is multiplied by the weight; the cheapest mode is chosen.
         * "from": name of the origin area.
         * "to": name of the destination area.
         * "perc": percentage of trips for this slice of mobility
