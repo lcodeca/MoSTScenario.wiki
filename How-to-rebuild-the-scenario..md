@@ -11,7 +11,7 @@ All the paths in the configuration files are relative to $MOST_SCENARIO.
 ## Dataset aggregation
 MoST Scenario is based on data gathered from different sources and aggregated in an OSM-like format in order to be easily used with SUMO tools.
 The raw data are in `tools/static/data` and they are divided by topic.
-All the files can be open with [JOSM](https://josm.openstreetmap.de/), modified, saved and then processed and aggregated using `tools/static/osm-like.aggregator.sh`
+All the files can be open with [JOSM](https://josm.openstreetmap.de/), modified, saved and then processed and aggregated using `tools/static/osm-like.aggregator.sh`. The script requires [osmfilter]{https://wiki.openstreetmap.org/wiki/Osmfilter} installed.
 
 #### Scripts:
 * `static/scripts/compute.area.poly.py` computes the centroid and the approximated area for the buildings, it runs on a file containing buildings only.
